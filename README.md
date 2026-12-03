@@ -5,7 +5,7 @@ Magpie gateway middleware that normalizes reasoning fields on `assistant` messag
 ## Install
 
 ```bash
-magpie plugin add [https://github.com/](https://github.com/GLASS20/magpie-middleware-dedupe-reasoning)GLASS20/magpie-middleware-dedupe-reasoning
+magpie plugin add https://github.com/GLASS20/magpie-middleware-dedupe-reasoning
 ```
 
 ## How it works
