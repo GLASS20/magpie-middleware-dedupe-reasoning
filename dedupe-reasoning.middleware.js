@@ -1,13 +1,17 @@
 var REASONING_KEYS = ["reasoning_content", "reasoning", "reasoning_details"];
 
-function hasOwn(obj, key) {
+var hasOwn = function (obj, key) {
   return Object.prototype.hasOwnProperty.call(obj, key);
+};
+
+function hasText(value) {
+  return typeof value === "string" && value.length > 0;
 }
 
 function pickReasoningText(msg) {
   for (var i = 0; i < REASONING_KEYS.length; i++) {
     var k = REASONING_KEYS[i];
-    if (hasOwn(msg, k) && typeof msg[k] === "string" && msg[k].length > 0) {
+    if (hasOwn(msg, k) && hasText(msg[k])) {
       return msg[k];
     }
   }
@@ -19,10 +23,12 @@ function dedupeAssistantMessage(msg) {
     return msg;
   }
 
-  var hasContent = hasOwn(msg, "reasoning_content") && msg.reasoning_content != null;
+  // An empty-string reasoning_content counts as absent, so a message carrying
+  // `reasoning_content: ""` + `reasoning: "text"` keeps the text instead of losing it.
+  var hasContent = hasOwn(msg, "reasoning_content") && hasText(msg.reasoning_content);
   var text = hasContent ? msg.reasoning_content : pickReasoningText(msg);
 
-  if (typeof text === "string" && text.length > 0) {
+  if (hasText(text)) {
     msg.reasoning_content = text;
   }
 
