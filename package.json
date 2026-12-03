@@ -1,0 +1,9 @@
+{
+  "name": "magpie-middleware-dedupe-reasoning",
+  "version": "0.1.0",
+  "description": "Magpie gateway middleware to prevent duplicate reasoning / reasoning_content fields on assistant messages",
+  "license": "MIT",
+  "magpie": {
+    "middleware": "./dedupe-reasoning.middleware.js"
+  }
+}
